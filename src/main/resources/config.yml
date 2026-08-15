@@ -1,0 +1,98 @@
+# LILO v2.4 Configuration
+
+api:
+  # Base URL of the LILO web server (no trailing slash recommended)
+  # Example: "http://localhost:3000/api/lilo"
+  url: "http://localhost:3000/api/lilo"
+  # Shared secret for authentication
+  secret-key: "your-secret-key-here"
+  # Environment variable checked before secret-key (recommended for production)
+  secret-env: "LILO_SECRET_KEY"
+  # Legacy receivers can temporarily enable body authentication during migration
+  include-secret-in-body: false
+  # Non-loopback HTTP endpoints are rejected unless explicitly allowed
+  allow-insecure-http: false
+  # Connection timeout in milliseconds
+  timeout: 5000
+
+tracking:
+  enabled: true
+  # Update interval in ticks (20 ticks = 1 second)
+  update-interval: 20
+  # Max players per request
+  batch-size: 100
+  # Send even if player hasn't moved (may increase traffic)
+  send-stationary: true
+  # Minimum movement (blocks) required to send an update
+  min-movement: 1.0
+
+payload:
+  # Reduce payload size by rounding coordinates
+  position-decimals: 2
+  rotation-decimals: 1
+  # Include extra fields for recording/analysis
+  include-rotation: true
+  include-dimension: false
+  include-gamemode: true
+  include-health: false
+  include-metadata: false
+  include-server-name: false
+  # Add the canonical Paper world key without replacing the legacy world field
+  include-world-key: false
+
+server:
+  # Server name shown on the map/records
+  name: "survival"
+
+players:
+  # Track players only in these worlds (empty = all worlds)
+  tracked-worlds:
+    - world
+    - world_nether
+    - world_the_end
+  # Optional canonical key -> legacy world name mapping for custom worlds
+  world-aliases: {}
+  # Require permission to be tracked
+  require-track-permission: true
+  track-permission: "lilo.track"
+  bypass-permission: "lilo.bypass"
+  # Exclude players with any of these permissions
+  exclude-permissions: []
+  # Exclude players in these gamemodes (keep empty to allow all)
+  hidden-gamemodes: []
+
+performance:
+  # HTTP worker threads
+  thread-pool-size: 2
+  # Max queued HTTP requests (realtime locations are coalesced before queueing)
+  max-queued-requests: 256
+  # Retry attempts for failed state/event requests (realtime location pushes and /lilo test are not retried)
+  max-retries: 3
+  # Retry delay in milliseconds
+  retry-delay: 1000
+  # Maximum exponential retry delay in milliseconds
+  retry-max-delay: 30000
+  # Random delay ratio applied to retries (0.0-1.0)
+  retry-jitter: 0.25
+  # Open the circuit breaker after this many consecutive HTTP failures
+  circuit-breaker-failures: 5
+  # Skip realtime location pushes while the circuit breaker is open
+  circuit-breaker-open-ms: 10000
+
+logging:
+  debug: false
+  log-success: false
+  log-failures: true
+
+messages:
+  prefix: "&7[&bLILO&7] "
+  reload-success: "&aConfiguration reloaded successfully!"
+  reload-error: "&cError reloading configuration: %error%"
+  status-enabled: "&aLocation tracking is &2ENABLED"
+  status-disabled: "&cLocation tracking is &4DISABLED"
+  status-players: "&7Tracking &b%count% &7players"
+  pause-success: "&eLocation tracking paused"
+  resume-success: "&aLocation tracking resumed"
+  resume-error: "&cLocation tracking could not resume because the API configuration is invalid"
+  position-info: "&7Your position: &bX:%.1f Y:%.1f Z:%.1f &7in &b%world%"
+  no-permission: "&cYou don't have permission to use this command!"

@@ -1,0 +1,17 @@
+target/
+out/
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.iml
+*.log
+.env
+.env.*
+hs_err_pid*
+
+# Runtime configuration and local server data
+plugins/
+server/
+run/

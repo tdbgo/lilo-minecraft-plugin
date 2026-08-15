@@ -1,0 +1,31 @@
+name: LILO
+version: ${project.version}
+main: com.playcity.lilo.LILOPlugin
+api-version: '26.2'
+authors: [PlayCity]
+description: Live location tracking plugin for PlayCity Maps (v2.4)
+website: https://playcity.com
+
+commands:
+  lilo:
+    description: LILO plugin commands
+    usage: /<command> [reload|status|pause|resume|test]
+    permission: lilo.admin
+  lilopos:
+    description: Show your current position
+    usage: /<command>
+    permission: lilo.pos
+
+permissions:
+  lilo.admin:
+    description: Allows administration of LILO plugin
+    default: op
+  lilo.pos:
+    description: Allows viewing your own position
+    default: true
+  lilo.track:
+    description: Allows player location to be tracked
+    default: true
+  lilo.bypass:
+    description: Excludes player from being tracked
+    default: false
