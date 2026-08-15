@@ -54,6 +54,7 @@ The distributable JAR is written to `target/lilo-plugin-2.4.1.jar`.
 
 ## License
 
-LILO is licensed under the [MIT License](LICENSE). Gson is bundled under the
-Apache License 2.0; dependency details are listed in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+LILO-owned code and project materials are licensed under the
+[MIT License](LICENSE). Third-party components retain their upstream licenses.
+Gson is bundled under the Apache License 2.0; dependency details and retained
+notices are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
