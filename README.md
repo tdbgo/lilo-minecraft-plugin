@@ -13,7 +13,8 @@ for storage, access control, and presentation.
 
 ## Installation
 
-1. Build or download `lilo-plugin-2.4.1.jar`.
+1. Build or download `lilo-plugin-2.4.1.jar` from
+   [GitHub Releases](https://github.com/tdbgo/lilo-minecraft-plugin/releases).
 2. Copy it into the server's `plugins` directory.
 3. Restart Paper normally. Do not hot-reload the plugin.
 4. Configure the receiving service URL and authentication outside source
@@ -44,6 +45,22 @@ control access and retention on the receiving service. Do not commit live
 configuration or authentication values. Header-based authentication and HTTPS
 are recommended for non-loopback deployments.
 
+## Network and data
+
+LILO sends outbound HTTP or HTTPS requests only to the receiving service URL
+chosen by the server operator. It does not contact a fixed developer endpoint
+and does not connect directly to a database.
+
+Requests can include player UUIDs, usernames, worlds, coordinates, timestamps,
+activity events, and disconnect state. Rotation, canonical world keys, server
+name, dimension, game mode, health, and metadata are optional configuration
+fields.
+
+The shared secret is sent in the `X-Secret-Key` request header. By default, it
+is not duplicated in the JSON body. Plain HTTP to a non-loopback host is also
+rejected by default. Server operators control the destination, player tracking
+permissions, access to received data, and retention policy.
+
 ## Build
 
 ```powershell
@@ -51,6 +68,13 @@ are recommended for non-loopback deployments.
 ```
 
 The distributable JAR is written to `target/lilo-plugin-2.4.1.jar`.
+
+## Project links
+
+- Source: https://github.com/tdbgo/lilo-minecraft-plugin
+- Issues: https://github.com/tdbgo/lilo-minecraft-plugin/issues
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
+- Modrinth publishing information: [docs/MODRINTH.md](docs/MODRINTH.md)
 
 ## License
 
