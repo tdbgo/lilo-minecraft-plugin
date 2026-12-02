@@ -21,7 +21,7 @@ any disclosure question.
 | Client environment | Unsupported |
 | Server environment | Required |
 | Loader | Paper |
-| Game version | Minecraft 26.2 only |
+| Game version | Minecraft 26.2 and 26.3 |
 | Java version | 25 |
 | Source | https://github.com/tdbgo/lilo-minecraft-plugin |
 | Issues | https://github.com/tdbgo/lilo-minecraft-plugin/issues |
@@ -29,12 +29,11 @@ any disclosure question.
 Use `LILO by PLAYCITY BLOCK` only where a byline is needed. Do not add filler
 to the project title.
 
-Do not upload an icon, gallery image, screenshot, badge, or banner. Do not add
-links beyond the source and issue links listed above.
+Do not upload an icon, gallery image, screenshot, badge, or banner. Include the source, issue tracker, and official bStats dashboard in the appropriate fields.
 
 ## Dependencies
 
-- Paper 26.2 is the required server platform.
+- Paper 26.2 or 26.3 is the required server platform.
 - No separate plugin dependency is required.
 - No dependency is downloaded at runtime.
 - Gson 2.14.0 is bundled and relocated to `com.playcity.lilo.lib.gson` inside
@@ -52,7 +51,7 @@ control who can read it. The server operator chooses the destination URL, runs
 the service behind it, and decides how the data is stored, secured, and
 retained.
 
-Install the plugin on a Paper 26.2 server running Java 25. Configure the
+Install the plugin on a Paper 26.2 or 26.3 server running Java 25. Configure the
 receiving service URL and a shared secret of at least 32 characters, restart
 Paper, then use `/lilo status` and `/lilo test` to verify delivery. No client
 mod is required and no other plugin is required.
@@ -88,10 +87,10 @@ mod is required and no other plugin is required.
 
 ### Network and data disclosure
 
-LILO makes outbound HTTP or HTTPS requests to the receiving service URL chosen
-by the server operator, and to no other destination. It does not send data to a
-fixed developer, vendor, or telemetry service, it does not connect directly to a
-database, and it downloads nothing at runtime.
+Location and session data go to the operator's configured receiver. LILO
+bundles bStats Bukkit 3.2.1. Standard server, player-count and version metrics go to the official
+[playcity-lilo project](https://bstats.org/plugin/bukkit/playcity-lilo/35855) (ID 35855), honoring `enabled: false` in the shared
+`plugins/bStats/config.yml`. No custom charts or location payloads are sent to bStats.
 
 Requests are sent to `{api.url}/players/push`,
 `{api.url}/players/{uuid}/offline`, and `{api.url}/players/current`.
@@ -112,29 +111,25 @@ legacy receivers. Plain HTTP to a non-loopback host is rejected unless the
 operator explicitly enables it. Tracking permissions and bypass permissions are
 controlled by the server operator.
 
-LILO writes one file on the server, `plugins/LILO/config.yml`. All other state
-is kept in memory.
+LILO stores its settings in `plugins/LILO/config.yml`. LILO also uses the shared bStats settings.
 
-## Version 2.4.1
+## Version 2.5.0
 
 | Field | Value |
 |---|---|
-| Version number | 2.4.1 |
-| Version title | LILO 2.4.1 |
+| Version number | 2.5.0 |
+| Version title | LILO 2.5.0 |
 | Release channel | Release |
 | Loader | Paper |
-| Game version | Minecraft 26.2 only |
+| Game version | Minecraft 26.2 and 26.3 |
 | Java version | 25 |
-| Primary file | `lilo-plugin-2.4.1.jar` |
-| Dependencies | Paper is the required loader and server platform. There is no separate plugin dependency and no Modrinth project dependency to declare. Gson is bundled and relocated inside the JAR. |
+| Primary file | `lilo-plugin-2.5.0.jar` |
+| Dependencies | Paper is the required loader and server platform. There is no separate plugin dependency and no Modrinth project dependency to declare. Gson and bStats are bundled and relocated inside the JAR. |
 
 Version changelog:
 
-- Migrates an existing `config.yml` by checking a set of exactly 20 non-secret
-  defaults and adding only the entries that are missing, while preserving
-  explicit operator values and authentication settings.
-- Includes the project and bundled third-party license notices in the plugin
-  JAR.
+- Adds Paper 26.3 support while retaining Paper 26.2 compatibility.
+- Adds standard bStats integration and displays its startup status in `/lilo status`.
 
 ## Pre-publication checklist
 

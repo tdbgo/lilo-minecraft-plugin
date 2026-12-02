@@ -28,21 +28,20 @@ LILO는 실제 운영 서버에서 직접 구현하기 번거로운 부분을 �
 
 | 항목 | 요구 사항 |
 |---|---|
-| 서버 | Paper 26.2 |
+| 서버 | Paper 26.2 또는 26.3 |
 | 자바 | 25 |
 | 수신 서비스 | [네트워크 동작](#네트워크-동작)에 설명된 요청을 처리하는, 운영자가 직접 운영하는 HTTP 또는 HTTPS 엔드포인트 |
 | 클라이언트 모드 | 필요 없음 |
 | 다른 플러그인 | 필요 없음 |
 | 공유 시크릿 | 32자 이상 |
 
-LILO는 `paper-api` 26.2를 대상으로 빌드되며 `api-version: '26.2'`를 선언합니다.
+LILO는 `paper-api` 26.3 빌드 273을 대상으로 빌드되며 `api-version: '26.2'`를 선언합니다.
 자바 25로 컴파일되고, 빌드가 자바 25 툴체인을 강제합니다. 그 외의 플랫폼이나
 버전에 대해서는 어떠한 호환성도 주장하지 않습니다.
 
 ## 설치
 
-1. [GitHub Releases](https://github.com/tdbgo/lilo-minecraft-plugin/releases)에서
-   `lilo-plugin-2.4.1.jar`를 내려받거나 직접 빌드합니다(아래 참고).
+1. 아래 래퍼 명령으로 `lilo-plugin-2.5.0.jar`를 빌드합니다. 게시된 버전은 [GitHub Releases](https://github.com/tdbgo/lilo-minecraft-plugin/releases)에서 확인할 수 있습니다.
 2. 서버를 정지합니다.
 3. JAR 파일을 서버의 `plugins` 디렉터리에 복사합니다.
 4. 서버를 시작합니다. 첫 시작 시 `plugins/LILO/config.yml`이 생성됩니다.
@@ -58,7 +57,7 @@ LILO는 `paper-api` 26.2를 대상으로 빌드되며 `api-version: '26.2'`를 �
 ./mvnw clean package
 ```
 
-빌드 결과물은 `target/lilo-plugin-2.4.1.jar`에 생성됩니다.
+빌드 결과물은 `target/lilo-plugin-2.5.0.jar`에 생성됩니다.
 
 ## 빠른 시작
 
@@ -290,7 +289,7 @@ URL이 호스트를 포함한 유효한 `http`/`https` URI가 아니거나, 시�
 
 ## 저장
 
-LILO가 기록하는 파일은 `plugins/LILO/config.yml` 하나뿐입니다. 시작 시 누락된
+LILO 설정은 `plugins/LILO/config.yml`에 저장합니다. LILO는 서버 공용 bStats 설정도 사용합니다. 시작 시 누락된
 기본 키를 추가할 때 이 파일을 다시 씁니다.
 
 나머지는 모두 메모리에만 존재합니다. 마지막 위치, 활성 추적 상태, 일시 정지
@@ -300,9 +299,19 @@ LILO가 기록하는 파일은 `plugins/LILO/config.yml` 하나뿐입니다. 시
 
 ## 네트워크 동작
 
-LILO는 `api.url`로만 외부 HTTP 또는 HTTPS 요청을 보냅니다. 이 URL은 서버 운영자가
-선택합니다. LILO는 고정된 개발자·공급자·텔레메트리 엔드포인트에 접속하지 않으며,
-런타임에 아무것도 내려받지 않습니다.
+플레이어 위치와 접속·퇴장 이벤트는 운영자가 지정한 `api.url`로 전송합니다.
+
+### 사용 통계 (bStats)
+
+LILO는 공식 bStats 프로젝트 `playcity-lilo`(ID `35855`)에 표준 통계를 보고합니다.
+[공식 대시보드](https://bstats.org/plugin/bukkit/playcity-lilo/35855)에서 참여 서버 수, 동시 접속자 수,
+LILO·Minecraft 버전 분포를 확인할 수 있습니다. 동시 접속자는 참여 서버에 접속 중인
+전체 인원입니다. 개별 서버 이름이나 주소는 공개 통계에 표시되지 않습니다.
+bStats에는 표준 통계만 제공하며 플레이어 식별자·좌표·지도 API 인증 정보는 보내지 않습니다.
+
+서버 전체에서 수집을 끄려면 `plugins/bStats/config.yml`의 `enabled`를 `false`로
+설정하고 Paper를 재시작하세요. `/lilo status`에서 적용 상태를 확인할 수 있습니다.
+배포 담당자를 위한 [bStats 프로젝트 안내](docs/BSTATS.md)도 제공합니다.
 
 ### 요청
 
@@ -313,12 +322,12 @@ LILO는 `api.url`로만 외부 HTTP 또는 HTTPS 요청을 보냅니다. 이 URL
 | 플레이어 오프라인 | POST | `{api.url}/players/{uuid}/offline` | 예 |
 | `/lilo test` | GET | `{api.url}/players/current` | 아니요 |
 
-모든 요청은 다음 헤더를 포함합니다.
+위치 수신 서비스로 보내는 요청에는 다음 헤더를 포함합니다.
 
 ```
 Content-Type: application/json; charset=utf-8
 Accept: application/json
-User-Agent: LILO/2.4.1
+User-Agent: LILO/2.5.0
 X-Secret-Key: <시크릿>
 ```
 
@@ -417,7 +426,7 @@ Migrated config.yml by adding 20 non-secret default key(s)
 
 - LILO는 전송자일 뿐입니다. 지도, 대시보드, 저장, 접근 제어, 보존 기능은 제공하지
   않습니다. 모두 수신 서비스의 몫입니다.
-- 서버당 수신 엔드포인트는 하나입니다. 여러 URL로 동시에 보내는 기능은 없습니다.
+- 서버당 위치 수신 엔드포인트는 하나입니다. 여러 URL로 동시에 보내는 기능은 없습니다.
 - 추적 상태는 메모리에 있습니다. `/lilo pause`는 `config.yml`에 기록되지 않으므로,
   재시작하면 파일의 `tracking.enabled` 값으로 돌아갑니다.
 - 디스크에 버퍼링하지 않습니다. 엔드포인트가 중단된 동안의 업데이트는 재전송되지
@@ -428,7 +437,7 @@ Migrated config.yml by adding 20 non-secret default key(s)
   둘 다 사용하지 않는 은신 플러그인은 LILO에서 플레이어를 숨기지 못합니다.
 - 전송은 최선 노력 방식입니다. LILO는 무엇을 보냈고 무엇이 실패했는지 보고할 뿐,
   수신 측의 처리 결과를 보장하지 않습니다.
-- Paper 26.2와 자바 25에서만 빌드하고 테스트했습니다.
+- 자바 25에서 Paper 26.2와 26.3의 동작을 확인했습니다.
 
 ## 문제 해결
 

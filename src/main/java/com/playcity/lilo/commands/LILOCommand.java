@@ -84,6 +84,7 @@ public class LILOCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage(plugin.getConfigManager().formatMessage("status-disabled"));
         }
 
+        sender.sendMessage(statusLine("bStats: ", plugin.getMetricsStatus(), NamedTextColor.AQUA));
         sender.sendMessage(statusLine("API URL: ", plugin.getConfigManager().getApiUrl(), NamedTextColor.AQUA));
         sender.sendMessage(statusLine("Server Name: ", plugin.getConfigManager().getServerName(), NamedTextColor.AQUA));
         sender.sendMessage(statusLine(

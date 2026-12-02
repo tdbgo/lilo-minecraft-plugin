@@ -6,6 +6,7 @@ import com.playcity.lilo.commands.PositionCommand;
 import com.playcity.lilo.config.ConfigMigration;
 import com.playcity.lilo.config.ConfigManager;
 import com.playcity.lilo.listeners.PlayerListener;
+import com.playcity.lilo.stats.PluginMetrics;
 import com.playcity.lilo.tracking.LocationTracker;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
@@ -18,6 +19,7 @@ public class LILOPlugin extends JavaPlugin {
     private APIClient apiClient;
     private LocationTracker locationTracker;
     private BukkitTask trackingTask;
+    private PluginMetrics metrics;
 
     @Override
     public void onEnable() {
@@ -42,6 +44,7 @@ public class LILOPlugin extends JavaPlugin {
             this
         );
 
+        metrics = PluginMetrics.start(this);
         startTracking();
 
         // Initial sync (e.g., /reload with players online)
@@ -55,6 +58,9 @@ public class LILOPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (metrics != null) {
+            metrics.shutdown();
+        }
         stopTracking();
 
         if (locationTracker != null) {
@@ -200,6 +206,10 @@ public class LILOPlugin extends JavaPlugin {
             return 0;
         }
         return locationTracker.getTrackedPlayerCount();
+    }
+
+    public String getMetricsStatus() {
+        return metrics.status();
     }
 
     public ConfigManager getConfigManager() {

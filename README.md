@@ -31,22 +31,20 @@ runtime, and LILO never opens a database connection.
 
 | Item | Requirement |
 |---|---|
-| Server | Paper 26.2 |
+| Server | Paper 26.2 or 26.3 |
 | Java | 25 |
 | Receiving service | An HTTP or HTTPS endpoint you operate that accepts the requests described in [Network behavior](#network-behavior) |
 | Client mod | None |
 | Other plugins | None |
 | Shared secret | At least 32 characters |
 
-LILO is built against `paper-api` 26.2 and declares `api-version: '26.2'`. It
+LILO is built against `paper-api` 26.3 build 273 and declares `api-version: '26.2'`. It
 is compiled for Java 25, and the build enforces a Java 25 toolchain. No other
 platform or version is claimed.
 
 ## Installation
 
-1. Obtain `lilo-plugin-2.4.1.jar`, either from
-   [GitHub Releases](https://github.com/tdbgo/lilo-minecraft-plugin/releases)
-   or by building it yourself (see below).
+1. Build `lilo-plugin-2.5.0.jar` using the wrapper below. Published versions are listed on [GitHub Releases](https://github.com/tdbgo/lilo-minecraft-plugin/releases).
 2. Stop the server.
 3. Copy the JAR into the server's `plugins` directory.
 4. Start the server. LILO creates `plugins/LILO/config.yml` on first start.
@@ -62,7 +60,7 @@ To build from source, run the wrapper from the repository root:
 ./mvnw clean package
 ```
 
-The build writes `target/lilo-plugin-2.4.1.jar`.
+The build writes `target/lilo-plugin-2.5.0.jar`.
 
 ## Quick start
 
@@ -297,8 +295,8 @@ built-in text.
 
 ## Storage
 
-LILO writes one file: `plugins/LILO/config.yml`. When it adds missing default
-keys on startup, it rewrites that file.
+LILO stores its settings in `plugins/LILO/config.yml`. When it adds missing default
+keys on startup, it rewrites that file. LILO also uses the shared bStats configuration.
 
 Everything else is in memory only. Last-known positions, active tracking state,
 and the pause state are lost on restart, and the HTTP queue is not persisted to
@@ -307,9 +305,18 @@ history or log of player data beyond the console lines you enable.
 
 ## Network behavior
 
-LILO makes outbound HTTP or HTTPS requests to `api.url` and nowhere else. That
-URL is chosen by the server operator. LILO does not contact any fixed
-developer, vendor, or telemetry endpoint, and it downloads nothing at runtime.
+Player location and session requests go to the operator's `api.url`.
+
+### Usage statistics (bStats)
+
+LILO reports standard Bukkit metrics to its official [playcity-lilo dashboard](https://bstats.org/plugin/bukkit/playcity-lilo/35855) (service ID `35855`). The dashboard shows reporting servers, concurrent online players,
+and plugin and Minecraft version distributions. Counts include online players
+regardless of LILO tracking eligibility. The dashboard shows aggregate charts.
+LILO supplies no custom charts or player identities, positions, server names or API credentials to bStats.
+
+To opt out server-wide, set `enabled: false` in `plugins/bStats/config.yml`
+and restart Paper. Check the startup decision with `/lilo status`.
+Maintainers can follow the [bStats project guide](docs/BSTATS.md).
 
 ### Requests
 
@@ -320,12 +327,12 @@ developer, vendor, or telemetry endpoint, and it downloads nothing at runtime.
 | Player offline | POST | `{api.url}/players/{uuid}/offline` | Yes |
 | `/lilo test` | GET | `{api.url}/players/current` | No |
 
-Every request carries these headers:
+Requests to the location receiver carry these headers:
 
 ```
 Content-Type: application/json; charset=utf-8
 Accept: application/json
-User-Agent: LILO/2.4.1
+User-Agent: LILO/2.5.0
 X-Secret-Key: <your secret>
 ```
 
@@ -428,7 +435,7 @@ built-in defaults for anything absent.
 
 - LILO is a publisher only. It provides no map, dashboard, storage, access
   control, or retention. All of that belongs to your receiving service.
-- One receiving endpoint per server. There is no fan-out to multiple URLs.
+- One location receiving endpoint per server. There is no fan-out to multiple URLs.
 - Tracking state is in memory. `/lilo pause` is not written to `config.yml`, so
   a restart returns to the `tracking.enabled` value in the file.
 - Nothing is buffered to disk. If the endpoint is down, updates for that period
@@ -439,7 +446,7 @@ built-in defaults for anything absent.
   flag. A vanish plugin that uses neither will not hide players from LILO.
 - Delivery is best effort. LILO reports what it sent and what failed; it does
   not guarantee that the receiver processed anything.
-- Built and tested against Paper 26.2 and Java 25 only.
+- Tested on Paper 26.2 and 26.3 with Java 25.
 
 ## Troubleshooting
 

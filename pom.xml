@@ -7,13 +7,14 @@
 
     <groupId>com.playcity</groupId>
     <artifactId>lilo-plugin</artifactId>
-    <version>2.4.1</version>
+    <version>2.5.0</version>
     <packaging>jar</packaging>
 
     <name>LILO Plugin</name>
     <description>Live Location tracking plugin for PlayCity Maps (v2)</description>
 
     <properties>
+        <paper-api.version>26.3.build.273-stable</paper-api.version>
         <java.version>25</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.version>6.0.3</junit.version>
@@ -50,10 +51,16 @@
                             <createDependencyReducedPom>false</createDependencyReducedPom>
                             <artifactSet>
                                 <includes>
+                                    <include>org.bstats:bstats-bukkit</include>
+                                    <include>org.bstats:bstats-base</include>
                                     <include>com.google.code.gson:gson</include>
                                 </includes>
                             </artifactSet>
                             <relocations>
+                                <relocation>
+                                    <pattern>org.bstats</pattern>
+                                    <shadedPattern>com.playcity.lilo.lib.bstats</shadedPattern>
+                                </relocation>
                                 <relocation>
                                     <pattern>com.google.gson</pattern>
                                     <shadedPattern>com.playcity.lilo.lib.gson</shadedPattern>
@@ -123,6 +130,7 @@
                 <targetPath>META-INF/licenses</targetPath>
                 <filtering>false</filtering>
                 <includes>
+                    <include>BSTATS-LICENSE.txt</include>
                     <include>GSON-LICENSE.txt</include>
                 </includes>
             </resource>
@@ -142,9 +150,14 @@
 
     <dependencies>
         <dependency>
+            <groupId>org.bstats</groupId>
+            <artifactId>bstats-bukkit</artifactId>
+            <version>3.2.1</version>
+        </dependency>
+        <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>26.2.build.111-stable</version>
+            <version>${paper-api.version}</version>
             <scope>provided</scope>
         </dependency>
         <dependency>

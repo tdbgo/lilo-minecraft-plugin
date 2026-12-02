@@ -1,4 +1,4 @@
-# LILO v2.4 Configuration
+# LILO configuration
 
 api:
   # Base URL of the LILO web server (no trailing slash recommended)

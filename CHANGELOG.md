@@ -2,6 +2,13 @@
 
 This file records released versions of LILO. Dates use the ISO format.
 
+## 2.5.0 - 2026-12-02
+
+- Adds Paper 26.3 build 273 support on Java 25, retaining the 26.2 API minimum.
+- Integrates standard bStats Bukkit metrics and exposes the startup state in
+  `/lilo status`. Reporting requires a verified LILO project ID and respects the
+  shared server opt-out. The official [playcity-lilo dashboard](https://bstats.org/plugin/bukkit/playcity-lilo/35855) uses ID `35855`.
+
 ## 2.4.1 - 2026-08-16
 
 First published release in this repository.

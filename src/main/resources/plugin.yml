@@ -3,7 +3,7 @@ version: ${project.version}
 main: com.playcity.lilo.LILOPlugin
 api-version: '26.2'
 authors: [PlayCity]
-description: Live location tracking plugin for PlayCity Maps (v2.4)
+description: Live location tracking plugin for PlayCity Maps
 website: https://playcity.com
 
 commands:
